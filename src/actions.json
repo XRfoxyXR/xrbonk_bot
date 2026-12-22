@@ -1,0 +1,54 @@
+[
+    {
+        "commands": ["ударить", "стукнуть", "bonk"],
+        "responses": [
+            "👊 {sender} — удар по {target}!",
+            "💥 {sender} отправляет {target} в нокаут!",
+            "🔨 {sender} устраивает BONK для {target}!"
+        ]
+    },
+    {
+        "commands": ["обнять", "обнимашки"],
+        "responses": [
+            "🤗 {sender} обнимает {target}.",
+            "❤️ {sender} дарит крепкие объятия {target}."
+        ]
+    },
+    {
+        "commands": ["поцеловать", "чмокнуть"],
+        "responses": [
+            "💋 {sender} целует {target}."
+        ]
+    },
+    {
+        "commands": ["погладить"],
+        "responses": [
+            "🫳 {sender} нежно гладит {target}."
+        ]
+    },
+    {
+        "commands": ["укусить", "кусь"],
+        "responses": [
+            "🦷 {sender} кусает {target}.",
+            "😈 {sender} делает кусь для {target}."
+        ]
+    },
+    {
+        "commands": ["пнуть"],
+        "responses": [
+            "🦶 {sender} пинает {target}."
+        ]
+    },
+    {
+        "commands": ["ущипнуть"],
+        "responses": [
+            "🤏 {sender} щипает {target}."
+        ]
+    },
+    {
+        "commands": ["пожать руку"],
+        "responses": [
+            "🤝 {sender} пожимает руку {target}."
+        ]
+    }
+]
