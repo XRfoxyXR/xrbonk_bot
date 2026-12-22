@@ -2,53 +2,70 @@
     {
         "commands": ["ударить", "стукнуть", "bonk"],
         "responses": [
-            "👊 {sender} — удар по {target}!",
-            "💥 {sender} отправляет {target} в нокаут!",
-            "🔨 {sender} устраивает BONK для {target}!"
+            "{sender} — удар по {target}!",
+            "{sender} отправляет {target} в нокаут!",
+            "{sender} устраивает BONK для {target}!"
         ]
     },
     {
         "commands": ["обнять", "обнимашки"],
         "responses": [
-            "🤗 {sender} обнимает {target}.",
-            "❤️ {sender} дарит крепкие объятия {target}."
+            "{sender} обнимает {target}.",
+            "{sender} дарит крепкие объятия {target}."
         ]
     },
     {
         "commands": ["поцеловать", "чмокнуть"],
         "responses": [
-            "💋 {sender} целует {target}."
+            "{sender} целует {target}."
         ]
     },
     {
         "commands": ["погладить"],
         "responses": [
-            "🫳 {sender} нежно гладит {target}."
+            "{sender} нежно гладит {target}."
         ]
     },
     {
         "commands": ["укусить", "кусь"],
         "responses": [
-            "🦷 {sender} кусает {target}.",
-            "😈 {sender} делает кусь для {target}."
+            "{sender} кусает {target}.",
+            "{sender} делает кусь для {target}."
         ]
     },
     {
         "commands": ["пнуть"],
         "responses": [
-            "🦶 {sender} пинает {target}."
+            "{sender} пинает {target}."
         ]
     },
     {
         "commands": ["ущипнуть"],
         "responses": [
-            "🤏 {sender} щипает {target}."
+            "{sender} щипает {target}."
         ]
     },
     {
         "commands": ["пожать руку"],
         "responses": [
-            "🤝 {sender} пожимает руку {target}."
+            "{sender} пожимает руку {target}."
         ]
-    }
+    },
+    {
+    "commands": [
+        "приятного аппетита",
+        "приятного",
+        "приятного аппетита тебе"
+    ],
+    "responses": [
+        "{sender} желает {target} приятного аппетита. Сопротивление бесполезно.",
+        "{sender} насильно желает {target} приятного аппетита.",
+        "{sender} желает {target} приятного аппетита. Отказ не принимается.",
+        "{sender} желает {target} приятного аппетита, даже если тот ничего не ест.",
+        "{target} получает принудительную порцию приятного аппетита от {sender}.",
+        "{sender} официально обязывает {target} приятно аппетитить.",
+        "{sender} активирует протокол «Приятного аппетита» в отношении {target}.",
+        "{sender} желает {target} приятного аппетита. Последствия неизвестны."
+    ]
+}
 ]
