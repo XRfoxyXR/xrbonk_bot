@@ -13,19 +13,35 @@ interface BotEnv {
     TELEGRAM_WEBHOOK_SECRET: string;
 }
 
+// Формирование списка доступных команд
+function buildHelpMessage(): string {
+    const commands = actions
+        .map(action =>
+            `• ${action.commands.map(escapeHtml).join(", ")}`
+        )
+        .join("\n");
+
+    return [
+        "<b>Доступные команды XRBonk</b>",
+        "",
+        commands,
+        "",
+        "<b>Использование</b>",
+        "",
+        "Ответьте на сообщение пользователя командой",
+        "или укажите его через @username.",
+        "",
+        "<b>Примеры:</b>",
+        "<code>обнять</code>",
+        "<code>обнять @username</code>",
+    ].join("\n");
+}
+
 // Обработка входящего сообщения
 async function handleMessage(
     message: TelegramMessage,
     env: BotEnv
 ): Promise<void> {
-
-    // Работаем только в группах
-    if (
-        message.chat.type !== "group" &&
-        message.chat.type !== "supergroup"
-    ) {
-        return;
-    }
 
     // Игнорируем ботов, анонимных отправителей
     // и сообщения без текста
@@ -41,6 +57,31 @@ async function handleMessage(
     const text = message.text;
     const normalized = text.trim().toLowerCase();
 
+    // Обработка служебных команд
+    // Доступны в группах и личных сообщениях
+    if (
+        normalized === "/help" ||
+        normalized === "/help@xrbonk_bot" ||
+        normalized === "команды"
+    ) {
+        await sendMessage(
+            env.TELEGRAM_BOT_TOKEN,
+            message,
+            buildHelpMessage()
+        );
+
+        return;
+    }
+
+    // RP-команды доступны только в группах
+    if (
+        message.chat.type !== "group" &&
+        message.chat.type !== "supergroup"
+    ) {
+        return;
+    }
+
+    // Обработка RP-команд
     for (const action of actions) {
         for (const command of action.commands) {
 
@@ -117,13 +158,14 @@ async function handleMessage(
                 return;
             }
 
+            // Подставляем отправителя и получателя
             const response = template.replace(
-				/\{sender\}|\{target\}/g,
-				(placeholder: string): string =>
-					placeholder === "{sender}"
-						? sender
-						: target
-			);
+                /\{sender\}|\{target\}/g,
+                (placeholder: string): string =>
+                    placeholder === "{sender}"
+                        ? sender
+                        : target
+            );
 
             await sendMessage(
                 env.TELEGRAM_BOT_TOKEN,
